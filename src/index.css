@@ -496,6 +496,14 @@ html.lenis body {
   border-radius: 4px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   text-decoration: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0s;
+}
+.dl-qr-widget.is-hidden {
+  opacity: 0;
+  transform: translateY(12px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
 }
 .dl-qr-box {
   display: block;
@@ -532,8 +540,8 @@ html.lenis body {
 }
 @media (max-width: 640px) {
   .dl-qr-widget {
-    right: 10px;
-    bottom: 10px;
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     gap: 9px;
     padding: 7px 11px 7px 8px;
   }

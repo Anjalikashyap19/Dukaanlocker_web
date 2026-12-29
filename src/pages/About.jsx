@@ -23,10 +23,10 @@ import {
   Lock,
   FileWarning,
   Layers,
-  ChevronRight,
 } from 'lucide-react';
 import PageHero from '../components/PageHero';
 import { useScrollRevealAll } from '../hooks/usePremium';
+import usePageMeta from '../hooks/usePageMeta';
 
 function SectionHeader({ badge, title, subtitle }) {
   return (
@@ -34,10 +34,10 @@ function SectionHeader({ badge, title, subtitle }) {
       <div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-soft/50 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand backdrop-blur dark:bg-brand-soft/10">
         {badge}
       </div>
-      <h2 className="mt-4 font-display text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl">
+      <h2 className="mt-3 font-display text-3xl font-extrabold leading-tight tracking-tight text-ink sm:text-4xl">
         {title}
       </h2>
-      {subtitle && <p className="mt-4 text-base text-ink-soft sm:text-lg leading-relaxed">{subtitle}</p>}
+      {subtitle && <p className="mt-2.5 text-base text-ink-soft sm:text-lg leading-relaxed">{subtitle}</p>}
       <div className="section-line" aria-hidden="true" />
     </div>
   );
@@ -54,6 +54,10 @@ function StatCard({ value, label, subtext }) {
 }
 
 export default function About() {
+  usePageMeta(
+    'About — DukaanLocker',
+    'Learn about DukaanLocker and India Advocacy, and how we help Indian MSMEs manage licenses and compliance.'
+  );
   const statsRef     = useScrollRevealAll();
   const introRef     = useScrollRevealAll();
   const parentRef    = useScrollRevealAll();
@@ -168,14 +172,14 @@ export default function About() {
   return (
     <>
       <PageHero
-        badge="About DukaanLocker & India Advocacy"
+        compact
         title="Pioneering legal compliance & security for"
         highlight="India's 6.4 Crore+ MSMEs"
         subtitle="DukaanLocker is India's dedicated digital document vault and AI compliance tracker — built by India Advocacy to shield local businesses and retail stores from compliance chaos and penalties."
       />
 
       {/* ── Key Metrics Bar ── */}
-      <section className="relative -mt-8 pb-10" ref={statsRef}>
+      <section className="relative pb-8" ref={statsRef}>
         <div className="mx-auto max-w-7xl px-4">
           <div className="reveal-stagger grid grid-cols-2 gap-4 lg:grid-cols-4">
             {stats.map((stat) => (
@@ -186,12 +190,12 @@ export default function About() {
       </section>
 
       {/* ── Corporate Heritage: India Advocacy (iadv) ── */}
-      <section className="relative py-16 border-t border-border" ref={parentRef}>
+      <section className="relative py-10 border-t border-border" ref={parentRef}>
         <div className="mx-auto max-w-7xl px-4">
-          <div className="rounded-3xl glass p-8 sm:p-12 shadow-card ring-1 ring-border relative overflow-hidden">
+          <div className="rounded-3xl glass p-6 sm:p-8 shadow-card ring-1 ring-border relative overflow-hidden">
             <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-brand/10 blur-3xl" aria-hidden="true" />
 
-            <div className="relative grid gap-10 lg:grid-cols-12 items-center">
+            <div className="relative grid gap-6 lg:grid-cols-12 items-center">
               <div className="lg:col-span-7">
                 <div className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-soft/50 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand dark:bg-brand-soft/10 mb-4">
                   <Landmark className="h-3.5 w-3.5" /> Backed by India Advocacy
@@ -242,7 +246,7 @@ export default function About() {
       </section>
 
       {/* ── Mission, Vision & Purpose ── */}
-      <section className="relative py-16 border-t border-border" ref={introRef}>
+      <section className="relative py-10 border-t border-border" ref={introRef}>
         <div className="mx-auto max-w-7xl px-4">
           <SectionHeader
             badge="Strategic Direction"
@@ -250,7 +254,7 @@ export default function About() {
             subtitle="Transforming Indian retail commerce through accessible regulatory technology."
           />
 
-          <div className="reveal-stagger mt-12 grid gap-6 lg:grid-cols-3">
+          <div className="reveal-stagger mt-7 grid gap-6 lg:grid-cols-3">
             {[
               {
                 icon: <Users className="h-6 w-6" />,
@@ -273,7 +277,7 @@ export default function About() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="group relative overflow-hidden rounded-3xl bg-card p-8 shadow-card ring-1 ring-border card-hover"
+                className="group relative overflow-hidden rounded-3xl bg-card p-6 shadow-card ring-1 ring-border card-hover"
               >
                 <div className={`absolute inset-0 bg-gradient-to-br ${item.gradient} opacity-50 dark:opacity-20`} />
                 <div className="relative">
@@ -283,7 +287,7 @@ export default function About() {
                   >
                     {item.icon}
                   </div>
-                  <h3 className="mt-5 font-display text-lg font-bold text-ink">{item.title}</h3>
+                  <h3 className="mt-4 font-display text-lg font-bold text-ink">{item.title}</h3>
                   <p className="mt-2 text-sm text-ink-soft leading-relaxed">{item.desc}</p>
                 </div>
               </div>
@@ -293,7 +297,7 @@ export default function About() {
       </section>
 
       {/* ── Problem Analysis ── */}
-      <section className="relative py-20 border-t border-border" ref={problemRef}>
+      <section className="relative py-12 border-t border-border" ref={problemRef}>
         <div className="mx-auto max-w-7xl px-4">
           <SectionHeader
             badge="The Challenge"
@@ -301,7 +305,7 @@ export default function About() {
             subtitle="Local merchants drive 30% of India's GDP, yet they are forced to confront an increasingly complex regulatory landscape with fragmented tools."
           />
 
-          <div className="reveal-stagger mt-12 grid gap-6 sm:grid-cols-2">
+          <div className="reveal-stagger mt-7 grid gap-6 sm:grid-cols-2">
             {problemCards.map((item, idx) => (
               <div
                 key={item.title}
@@ -327,7 +331,7 @@ export default function About() {
 
       {/* ── DukaanLocker Solution Pillars ── */}
       <section
-        className="relative py-20 border-t border-border bg-gradient-to-b from-transparent to-brand-soft/20 dark:to-brand-soft/5"
+        className="relative py-12 border-t border-border bg-gradient-to-b from-transparent to-brand-soft/20 dark:to-brand-soft/5"
         ref={solutionRef}
       >
         <div className="mx-auto max-w-7xl px-4">
@@ -337,7 +341,7 @@ export default function About() {
             subtitle="One cohesive platform replacing cluttered file cabinets, frantic WhatsApp messages, and confusing government portals."
           />
 
-          <div className="reveal-stagger mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="reveal-stagger mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {pillarCards.map((item) => (
               <div key={item.title} className="group rounded-2xl bg-card p-6 shadow-soft ring-1 ring-border card-hover">
                 <div className="grid h-12 w-12 place-items-center rounded-xl bg-brand-soft text-brand ring-1 ring-brand/10 dark:bg-brand-soft/10 transition-all duration-300 group-hover:scale-110 group-hover:shadow-glow group-hover:bg-brand group-hover:text-primary-foreground">
@@ -354,7 +358,7 @@ export default function About() {
       </section>
 
       {/* ── Core Values & Ethical Tenets ── */}
-      <section className="relative py-20 border-t border-border" ref={valuesRef}>
+      <section className="relative py-12 border-t border-border" ref={valuesRef}>
         <div className="mx-auto max-w-7xl px-4">
           <SectionHeader
             badge="Our Principles"
@@ -362,7 +366,7 @@ export default function About() {
             subtitle="Combining technological innovation with unwavering professional accountability."
           />
 
-          <div className="reveal-stagger mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="reveal-stagger mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {coreValues.map((val) => (
               <div key={val.title} className="group rounded-2xl bg-card p-6 shadow-soft ring-1 ring-border card-hover">
                 <div className="grid h-10 w-10 place-items-center rounded-lg bg-brand-soft text-brand ring-1 ring-brand/10 dark:bg-brand-soft/10 mb-4 transition-all duration-300 group-hover:scale-110 group-hover:shadow-glow group-hover:bg-brand group-hover:text-primary-foreground">
@@ -377,7 +381,7 @@ export default function About() {
       </section>
 
       {/* ── Future Roadmap ── */}
-      <section className="relative py-20 border-t border-border" ref={roadmapRef}>
+      <section className="relative py-12 border-t border-border" ref={roadmapRef}>
         <div className="mx-auto max-w-7xl px-4">
           <SectionHeader
             badge="Product Vision"
@@ -385,7 +389,7 @@ export default function About() {
             subtitle="Continuous platform improvements to stay aligned with evolving business compliance needs."
           />
 
-          <div className="reveal-stagger mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="reveal-stagger mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {roadmapItems.map((item) => (
               <div key={item.title} className="group relative card-hover rounded-2xl bg-card p-6 shadow-soft ring-1 ring-border">
                 <div
@@ -394,11 +398,11 @@ export default function About() {
                 >
                   {item.icon}
                 </div>
-                <div className="flex items-center justify-between mt-4 mb-2">
+                <div className="flex items-center justify-between mt-3 mb-1.5">
                   <h3 className="font-display text-base font-bold text-ink leading-snug">{item.title}</h3>
                 </div>
                 <span
-                  className={`inline-block rounded-md px-2 py-0.5 text-[10px] font-bold mb-3 ${
+                  className={`inline-block rounded-md px-2 py-0.5 text-[10px] font-bold mb-2 ${
                     item.status === 'In Development'
                       ? 'bg-success-soft text-success-foreground ring-1 ring-success/25'
                       : 'bg-warning-soft text-warning-foreground ring-1 ring-warning/25'
@@ -414,18 +418,18 @@ export default function About() {
       </section>
 
       {/* ── Executive Consultation Banner / CTA ── */}
-      <section className="relative py-20 border-t border-border">
+      <section className="relative py-12 border-t border-border">
         <div className="mx-auto max-w-5xl px-4">
-          <div className="reveal relative overflow-hidden rounded-3xl glass p-10 text-center shadow-card sm:p-14 ring-1 ring-border">
+          <div className="reveal relative overflow-hidden rounded-3xl glass p-8 text-center shadow-card sm:p-10 ring-1 ring-border">
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand/5 to-gold/5 dark:from-brand/10 dark:to-gold/10" aria-hidden="true" />
             <Quote className="mx-auto h-8 w-8 text-brand opacity-60" aria-hidden="true" />
-            <h2 className="mt-4 font-display text-2xl font-extrabold text-ink sm:text-3xl">
+            <h2 className="mt-3 font-display text-2xl font-extrabold text-ink sm:text-3xl">
               Equip Your Dukaan with Sovereign Legal Protection
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-ink-soft leading-relaxed text-sm sm:text-base">
+            <p className="mx-auto mt-3 max-w-2xl text-ink-soft leading-relaxed text-sm sm:text-base">
               Speak directly with our legal-tech team or schedule a consultation with an India Advocacy compliance advisor to evaluate your enterprise's regulatory readiness.
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <div className="mt-6 flex flex-wrap justify-center gap-4">
               <Link
                 to="/contact"
                 className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:opacity-95"
@@ -434,13 +438,6 @@ export default function About() {
                 <PhoneCall className="h-4 w-4" />
                 Contact Legal Advisory Team
                 <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/faqs"
-                className="inline-flex items-center gap-2 rounded-xl bg-card border border-border px-6 py-3 text-sm font-semibold text-ink shadow-soft transition hover:border-brand/40"
-              >
-                Explore Compliance FAQs
-                <ChevronRight className="h-4 w-4 text-brand" />
               </Link>
             </div>
           </div>

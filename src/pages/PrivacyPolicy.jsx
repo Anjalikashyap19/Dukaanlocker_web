@@ -1,169 +1,211 @@
 import React from 'react';
-import {
-  ShieldCheck,
-  Lock,
-  EyeOff,
-  Database,
-  FileCheck,
-  Building2,
-  Mail,
-  MapPin,
-  Clock,
-  CheckCircle2,
-} from 'lucide-react';
+import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero';
 import { useScrollRevealAll } from '../hooks/usePremium';
+import usePageMeta from '../hooks/usePageMeta';
+
+function SectionTitle({ number, children }) {
+  return (
+    <h2 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
+      <span className="mr-2 text-brand">{number}.</span>
+      {children}
+    </h2>
+  );
+}
 
 export default function PrivacyPolicy() {
+  usePageMeta(
+    'Privacy Policy — DukaanLocker',
+    'Read how DukaanLocker and India Advocacy collect, store, and protect your business documents and data.'
+  );
   const containerRef = useScrollRevealAll();
 
   return (
     <>
       <PageHero
-        badge="Legal & Transparency"
+        compact
         title="Privacy"
         highlight="Policy"
         subtitle="How DukaanLocker and India Advocacy safeguard your business records and commercial documents in strict compliance with the Indian Digital Personal Data Protection (DPDP) Act, 2023."
       />
 
-      <section className="relative -mt-6 pb-24" ref={containerRef}>
-        <div className="mx-auto max-w-4xl px-4">
-          <div className="rounded-3xl glass p-8 sm:p-12 shadow-card ring-1 ring-border space-y-10">
-            {/* Effective date & intro badge */}
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
+      <section className="relative pb-16" ref={containerRef}>
+        <article className="reveal mx-auto max-w-3xl px-4">
+          {/* Document meta */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-5 text-xs">
+            <span className="font-semibold uppercase tracking-wider text-brand">
+              Effective Date: September 2026
+            </span>
+            <span className="text-ink-soft">DPDP Act 2023 Compliant</span>
+          </div>
+
+          <p className="mt-6 text-sm text-ink-soft leading-relaxed sm:text-base">
+            This Privacy Policy explains how <strong className="text-ink">DukaanLocker</strong> collects,
+            stores, and protects your data. DukaanLocker is owned and operated by{' '}
+            <strong className="text-ink">India Advocacy</strong> (Piquant Consultancy &amp; Technology
+            Services Pvt. Ltd.), Chennai, Tamil Nadu.
+          </p>
+
+          {/* 1 */}
+          <div className="mt-10 border-t border-border pt-8">
+            <SectionTitle number="1">Introduction &amp; Corporate Ownership</SectionTitle>
+            <p className="mt-3 text-sm text-ink-soft leading-relaxed sm:text-base">
+              This Privacy Policy governs the collection, storage, processing, and protection of data
+              on <strong className="text-ink">DukaanLocker</strong> (the &ldquo;Platform&rdquo;), an
+              enterprise SaaS product owned, engineered, and operated by{' '}
+              <strong className="text-ink">India Advocacy</strong> (legal entity:{' '}
+              <em>Piquant Consultancy &amp; Technology Services Pvt. Ltd.</em>), based in Chennai,
+              Tamil Nadu.
+            </p>
+            <p className="mt-3 text-sm text-ink-soft leading-relaxed sm:text-base">
+              We respect the privacy of Indian shopkeepers, trade merchants, and MSME founders. When
+              you store documents or manage compliance on DukaanLocker, your records are guarded
+              under rigorous technical, organizational, and legal protocols.
+            </p>
+          </div>
+
+          {/* 2 */}
+          <div className="mt-10 border-t border-border pt-8">
+            <SectionTitle number="2">Nature of Information Collected</SectionTitle>
+            <div className="mt-4 grid gap-6 sm:grid-cols-2">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-brand">Effective Date: September 2026</span>
-                <h2 className="mt-1 font-display text-xl font-bold text-ink">Commitment to Merchant Confidentiality</h2>
+                <h3 className="text-sm font-bold text-ink">Account &amp; Profile Data</h3>
+                <p className="mt-1.5 text-sm text-ink-soft leading-relaxed">
+                  Name, merchant mobile number, official email address, shop name, registered
+                  trading address, state, and pincode used for authentication and service alerts.
+                </p>
               </div>
-              <div className="flex items-center gap-2 rounded-xl bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200/60 dark:bg-emerald-950/40 dark:text-emerald-400">
-                <ShieldCheck className="h-4 w-4" /> DPDP Act 2023 Compliant
-              </div>
-            </div>
-
-            {/* 1. Introduction & Ownership */}
-            <div className="space-y-3">
-              <h3 className="font-display text-lg font-bold text-ink flex items-center gap-2">
-                1. Introduction & Corporate Ownership
-              </h3>
-              <p className="text-sm text-ink-soft leading-relaxed">
-                This Privacy Policy governs the collection, storage, processing, and protection of data on <strong>DukaanLocker</strong> (the "Platform"), an enterprise SaaS product owned, engineered, and operated by <strong>India Advocacy</strong> (legal entity: <em>Piquant Consultancy & Technology Services Pvt. Ltd.</em>), based in Chennai, Tamil Nadu.
-              </p>
-              <p className="text-sm text-ink-soft leading-relaxed">
-                We respect the privacy of Indian shopkeepers, trade merchants, and MSME founders. When you store documents or manage compliance on DukaanLocker, your records are guarded under rigorous technical, organizational, and sovereign legal protocols.
-              </p>
-            </div>
-
-            {/* 2. Information Collected */}
-            <div className="space-y-4">
-              <h3 className="font-display text-lg font-bold text-ink flex items-center gap-2">
-                2. Nature of Information Collected
-              </h3>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                  <h4 className="text-sm font-bold text-ink flex items-center gap-1.5 mb-2">
-                    <CheckCircle2 className="h-4 w-4 text-brand" /> Account & Profile Data
-                  </h4>
-                  <p className="text-xs text-ink-soft leading-relaxed">
-                    Name, merchant mobile number, official email address, shop name, registered trading address, state, and pincode used for authentication and service alerts.
-                  </p>
-                </div>
-
-                <div className="rounded-2xl bg-card p-5 ring-1 ring-border">
-                  <h4 className="text-sm font-bold text-ink flex items-center gap-1.5 mb-2">
-                    <CheckCircle2 className="h-4 w-4 text-brand" /> Vault Documents & Records
-                  </h4>
-                  <p className="text-xs text-ink-soft leading-relaxed">
-                    Digital copies or photos of GST certificates, FSSAI licenses, Udyam MSME certificates, Trade licenses, Shop Act documents, and associated expiry dates uploaded by you.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* 3. Secure Storage & Data Protection */}
-            <div className="space-y-3">
-              <h3 className="font-display text-lg font-bold text-ink flex items-center gap-2">
-                3. Secure Storage & Data Protection
-              </h3>
-              <p className="text-sm text-ink-soft leading-relaxed">
-                All vault documents uploaded to DukaanLocker are stored in secure cloud infrastructure and transmitted using standard encrypted <strong>HTTPS / TLS</strong> protocols. We implement authentication and access controls to safeguard your data against unauthorized access.
-              </p>
-              <p className="text-sm text-ink-soft leading-relaxed">
-                DukaanLocker ensures your uploaded business documents remain confidential and are accessible only by you and the authorized recipients you designate.
-              </p>
-            </div>
-
-            {/* 4. Purpose of Data Processing */}
-            <div className="space-y-3">
-              <h3 className="font-display text-lg font-bold text-ink flex items-center gap-2">
-                4. Lawful Purpose & Processing
-              </h3>
-              <ul className="space-y-2 text-sm text-ink-soft">
-                <li className="flex items-start gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-brand mt-2 shrink-0" />
-                  <span>To calculate license expiry horizons and dispatch multi-channel reminders via WhatsApp, SMS, and email.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-brand mt-2 shrink-0" />
-                  <span>To map your trade category to applicable statutory laws (e.g. food safety standards, municipal shop acts).</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-brand mt-2 shrink-0" />
-                  <span>To facilitate user-authorized sharing links for certified Chartered Accountants (CAs) and legal advisors.</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* 5. Zero-Sale Policy */}
-            <div className="rounded-2xl bg-brand-soft/40 p-6 dark:bg-brand-soft/10 ring-1 ring-brand/20">
-              <h4 className="font-display text-base font-bold text-ink flex items-center gap-2">
-                <EyeOff className="h-5 w-5 text-brand" /> Zero-Commercialization Guarantee
-              </h4>
-              <p className="mt-2 text-xs text-ink-soft leading-relaxed">
-                India Advocacy and DukaanLocker will <strong>never</strong> sell, rent, monetize, or exchange your commercial records, turnover data, or phone numbers with predatory lending brokers, third-party marketing agencies, or unverified ad networks.
-              </p>
-            </div>
-
-            {/* 6. User Rights under DPDP Act 2023 */}
-            <div className="space-y-3">
-              <h3 className="font-display text-lg font-bold text-ink">
-                5. Your Rights as a Data Principal
-              </h3>
-              <p className="text-sm text-ink-soft leading-relaxed">
-                In alignment with Chapter III of the Digital Personal Data Protection Act, 2023, you retain sovereign rights over your business data:
-              </p>
-              <div className="grid gap-3 sm:grid-cols-3 pt-2">
-                <div className="rounded-xl bg-card p-4 ring-1 ring-border text-xs text-ink-soft">
-                  <strong className="block text-ink font-semibold mb-1">Right to Access</strong>
-                  Inspect, download, and extract all uploaded certificates anytime in open formats.
-                </div>
-                <div className="rounded-xl bg-card p-4 ring-1 ring-border text-xs text-ink-soft">
-                  <strong className="block text-ink font-semibold mb-1">Right to Rectify</strong>
-                  Update modified business details, renewed registration IDs, and expiration schedules.
-                </div>
-                <div className="rounded-xl bg-card p-4 ring-1 ring-border text-xs text-ink-soft">
-                  <strong className="block text-ink font-semibold mb-1">Right to Erasure</strong>
-                  Request irreversible purging of your vault archives and associated account credentials.
-                </div>
-              </div>
-            </div>
-
-            {/* 7. Grievance Officer */}
-            <div className="border-t border-border pt-8 space-y-3">
-              <h3 className="font-display text-lg font-bold text-ink flex items-center gap-2">
-                6. Grievance Redressal & Data Protection Officer
-              </h3>
-              <p className="text-sm text-ink-soft leading-relaxed">
-                Pursuant to the Information Technology Act, 2000 and DPDP Act provisions, any privacy inquiries, data subject requests, or grievances may be directed to our appointed officer:
-              </p>
-              <div className="rounded-2xl bg-card p-5 ring-1 ring-border text-xs text-ink-soft space-y-1.5">
-                <p><strong className="text-ink">Designation:</strong> Data Protection & Grievance Redressal Officer</p>
-                <p><strong className="text-ink">Organization:</strong> India Advocacy (Piquant Consultancy & Technology Services Pvt. Ltd.)</p>
-                <p><strong className="text-ink">Office Address:</strong> Semmencheri, Chennai, Tamil Nadu 600119</p>
-                <p><strong className="text-ink">Official Email:</strong> <a href="mailto:support@indiaadvocacy.in" className="text-brand hover:underline font-semibold">support@indiaadvocacy.in</a></p>
+              <div>
+                <h3 className="text-sm font-bold text-ink">Vault Documents &amp; Records</h3>
+                <p className="mt-1.5 text-sm text-ink-soft leading-relaxed">
+                  Digital copies or photos of GST certificates, FSSAI licenses, Udyam MSME
+                  certificates, Trade licenses, Shop Act documents, and associated expiry dates
+                  uploaded by you.
+                </p>
               </div>
             </div>
           </div>
-        </div>
+
+          {/* 3 */}
+          <div className="mt-10 border-t border-border pt-8">
+            <SectionTitle number="3">Secure Storage &amp; Data Protection</SectionTitle>
+            <p className="mt-3 text-sm text-ink-soft leading-relaxed sm:text-base">
+              All vault documents uploaded to DukaanLocker are stored in secure cloud infrastructure
+              and transmitted using standard encrypted <strong className="text-ink">HTTPS / TLS</strong>{' '}
+              protocols. We use authentication and access controls to safeguard your data against
+              unauthorized access.
+            </p>
+            <p className="mt-3 text-sm text-ink-soft leading-relaxed sm:text-base">
+              DukaanLocker keeps your uploaded business documents confidential. Only you and the
+              authorized recipients you choose can access them.
+            </p>
+          </div>
+
+          {/* 4 */}
+          <div className="mt-10 border-t border-border pt-8">
+            <SectionTitle number="4">Lawful Purpose &amp; Processing</SectionTitle>
+            <p className="mt-3 text-sm text-ink-soft leading-relaxed sm:text-base">
+              We use your data only for these purposes:
+            </p>
+            <ul className="mt-3 space-y-2 text-sm text-ink-soft leading-relaxed sm:text-base">
+              <li className="flex items-start gap-3">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+                <span>
+                  To calculate license expiry dates and send reminders via WhatsApp, SMS, and email.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+                <span>
+                  To match your trade category with applicable laws, such as food safety standards
+                  and municipal shop acts.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+                <span>
+                  To create sharing links that you approve for Chartered Accountants (CAs) and legal
+                  advisors.
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          {/* 5 */}
+          <div className="mt-10 border-t border-border pt-8">
+            <SectionTitle number="5">Zero-Commercialization Guarantee</SectionTitle>
+            <p className="mt-3 border-l-2 border-brand pl-4 text-sm text-ink-soft leading-relaxed sm:text-base">
+              India Advocacy and DukaanLocker will <strong className="text-ink">never</strong> sell,
+              rent, monetize, or exchange your commercial records, turnover data, or phone numbers
+              with lending brokers, marketing agencies, or unverified ad networks.
+            </p>
+          </div>
+
+          {/* 6 */}
+          <div className="mt-10 border-t border-border pt-8">
+            <SectionTitle number="6">Your Rights as a Data Principal</SectionTitle>
+            <p className="mt-3 text-sm text-ink-soft leading-relaxed sm:text-base">
+              Under the Digital Personal Data Protection Act, 2023, you keep full rights over your
+              business data:
+            </p>
+            <ul className="mt-4 space-y-3 text-sm text-ink-soft leading-relaxed sm:text-base">
+              <li>
+                <strong className="text-ink">Right to Access:</strong> View, download, and export all
+                uploaded certificates at any time in open formats.
+              </li>
+              <li>
+                <strong className="text-ink">Right to Rectify:</strong> Update changed business
+                details, renewed registration IDs, and expiry dates.
+              </li>
+              <li>
+                <strong className="text-ink">Right to Erasure:</strong> Ask us to delete your vault
+                files and account details permanently.
+              </li>
+            </ul>
+          </div>
+
+          {/* 7 */}
+          <div className="mt-10 border-t border-border pt-8">
+            <SectionTitle number="7">Grievance Redressal &amp; Data Protection Officer</SectionTitle>
+            <p className="mt-3 text-sm text-ink-soft leading-relaxed sm:text-base">
+              Under the Information Technology Act, 2000 and the DPDP Act, you can send privacy
+              questions, data requests, or complaints to our officer:
+            </p>
+            <dl className="mt-4 space-y-2 text-sm text-ink-soft">
+              <div className="flex flex-wrap gap-x-2">
+                <dt className="font-semibold text-ink">Designation:</dt>
+                <dd>Data Protection &amp; Grievance Redressal Officer</dd>
+              </div>
+              <div className="flex flex-wrap gap-x-2">
+                <dt className="font-semibold text-ink">Organization:</dt>
+                <dd>India Advocacy (Piquant Consultancy &amp; Technology Services Pvt. Ltd.)</dd>
+              </div>
+              <div className="flex flex-wrap gap-x-2">
+                <dt className="font-semibold text-ink">Office Address:</dt>
+                <dd>Semmencheri, Chennai, Tamil Nadu 600119</dd>
+              </div>
+              <div className="flex flex-wrap gap-x-2">
+                <dt className="font-semibold text-ink">Official Email:</dt>
+                <dd>
+                  <a
+                    href="mailto:support@indiaadvocacy.in"
+                    className="font-semibold text-brand hover:underline"
+                  >
+                    support@indiaadvocacy.in
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <p className="mt-10 border-t border-border pt-5 text-xs text-ink-soft">
+            Last reviewed: September 2026. Questions about this policy?{' '}
+            <Link to="/contact" className="font-semibold text-brand hover:underline">
+              Contact us
+            </Link>
+            .
+          </p>
+        </article>
       </section>
     </>
   );

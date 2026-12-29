@@ -136,12 +136,12 @@ export default function AIRecommendations() {
         </div>
 
         {/* Tab Controls */}
-        <div className="reveal mt-12 flex flex-wrap justify-center gap-2">
+        <div className="reveal mt-10 flex snap-x gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-12 sm:flex-wrap sm:justify-center sm:overflow-visible sm:pb-0">
           {categories.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition cursor-pointer ${
+              className={`flex shrink-0 snap-start items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition cursor-pointer ${
                 activeTab === tab.id
                   ? 'bg-[var(--gradient-brand)] text-white shadow-glow'
                   : 'border border-border bg-card text-ink-soft hover:bg-secondary hover:text-ink shadow-soft'

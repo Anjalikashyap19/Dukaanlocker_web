@@ -34,7 +34,7 @@ export default function HomePlatformSection({ onComingSoon }) {
   return (
     <section
       id="home"
-      className="relative flex min-h-[100dvh] w-full items-center overflow-hidden bg-background py-24 md:py-28 transition-colors duration-300"
+      className="relative flex min-h-[100dvh] w-full items-center overflow-hidden bg-background py-20 md:py-28 transition-colors duration-300"
       aria-label="Platform Overview"
     >
       {/* ── Background visual (tablet and up) with a left scrim so text stays clear ── */}
@@ -59,7 +59,7 @@ export default function HomePlatformSection({ onComingSoon }) {
       />
 
       {/* ── Main Content ── */}
-      <div className="relative z-20 mx-auto w-full max-w-7xl px-8">
+      <div className="relative z-20 mx-auto w-full max-w-7xl px-6 sm:px-8">
         <div className="max-w-[560px] md:max-w-[640px] lg:max-w-[560px] xl:max-w-[640px]">
           {/* Badge */}
           <div className="inline-flex items-center gap-2.5 rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-xs sm:text-[13px] font-medium text-ink-soft backdrop-blur-md shadow-soft">
@@ -71,7 +71,7 @@ export default function HomePlatformSection({ onComingSoon }) {
           </div>
 
           {/* Main Heading */}
-          <h1 className="mt-6 font-display text-[2.25rem] sm:text-[2.5rem] md:text-5xl lg:text-[2.75rem] xl:text-[3rem] font-semibold tracking-tight text-ink leading-[1.12]">
+          <h1 className="mt-6 font-display text-[1.85rem] sm:text-[2.4rem] md:text-5xl lg:text-[2.75rem] xl:text-[3rem] font-semibold tracking-tight text-ink leading-[1.12]">
             One Platform for{' '}
             <span className="block text-highlight">Business Documents,</span>{' '}
             <span className="block">Compliance &amp; Renewals</span>

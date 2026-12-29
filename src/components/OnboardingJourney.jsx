@@ -1088,9 +1088,11 @@ export default function OnboardingJourney() {
       const isMobile = vw <= 820;
       const xOffset = Math.min(260, Math.max(160, vw * 0.17));
       const scale = isMobile
-        ? clamp((vh - 280) / 562, 0.72, 1)
+        ? clamp((vh - 300) / 562, 0.58, 0.9)
         : clamp((vh - 140) / 562, 0.66, 1);
-      const y = isMobile ? -Math.min(64, vh * 0.065) : 0;
+      /* On mobile the copy card sits at the top and the QR widget sits at the
+         bottom. Keep the phone between them. */
+      const y = isMobile ? Math.min(60, Math.max(18, vh * 0.035)) : 0;
       return { isMobile, xOffset, scale, y };
     };
 
